@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aidanova FS – Cambio de Dólares al Mejor Tipo de Cambio en Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+
+</head>
+
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">A</div>
+      <span class="nav-logo-text">Aidanova <span>FS</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contacto">Soporte</a></li>
+      <li><a href="#" class="nav-cta">Cambiar Ahora</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-text">USD</div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Tipo de cambio en tiempo real</div>
+      <h1>
+        Cambia dólares al<br>
+        <em>mejor tipo</em><br>
+        de cambio del Perú
+      </h1>
+      <p class="hero-subtitle">
+        Transacciones rápidas, seguras y transparentes. Sin sorpresas, sin comisiones ocultas. La plataforma financiera que los peruanos merecen.
+      </p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M8 7h12m0 0l-4-4m4 4l-4 4M16 17H4m0 0l4 4m-4-4l4-4"/></svg>
+          Cambiar Ahora
+        </a>
+        <a href="#como-funciona" class="btn-secondary">
+          Ver cómo funciona
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <svg class="hero-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Supervisado por la SBS
+        </div>
+        <div class="hero-trust-item">
+          <svg class="hero-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Cifrado SSL 256-bit
+        </div>
+        <div class="hero-trust-item">
+          <svg class="hero-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Transferencia en &lt; 2 horas
+        </div>
+      </div>
+    </div>
+
+    <!-- RATE WIDGET -->
+    <div class="rate-card">
+      <div class="rate-card-header">
+        <span class="rate-card-title">Tipo de Cambio Hoy</span>
+        <span class="rate-live-badge">
+          <span class="rate-live-dot"></span>
+          En vivo
+        </span>
+      </div>
+      <div class="rate-pair">
+        <span class="rate-currency">USD</span>
+        <span class="rate-arrow">⇄</span>
+        <span class="rate-currency">PEN</span>
+      </div>
+      <div class="rate-rows">
+        <div class="rate-box">
+          <div class="rate-box-label">Compramos</div>
+          <div class="rate-box-value rate-compra" id="rate-buy">3.725</div>
+          <div class="rate-box-sub">S/. por dólar</div>
+        </div>
+        <div class="rate-box">
+          <div class="rate-box-label">Vendemos</div>
+          <div class="rate-box-value rate-venta" id="rate-sell">3.748</div>
+          <div class="rate-box-sub">S/. por dólar</div>
+        </div>
+      </div>
+      <p class="rate-updated" id="rate-time">Actualizado: —</p>
+
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:1rem;margin-bottom:1.25rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:13px;color:rgba(255,255,255,0.45);">Si cambias</span>
+          <input type="number" id="calc-input" value="1000" style="background:transparent;border:none;color:var(--white);font-family:var(--font-display);font-size:18px;font-weight:700;text-align:right;width:120px;outline:none;" placeholder="USD 1,000">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;color:rgba(255,255,255,0.45);">Recibes</span>
+          <span id="calc-result" style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--gold);">S/. 3,725.00</span>
+        </div>
+      </div>
+
+      <button class="rate-cta" onclick="window.location.href='#'">
+        Iniciar Cambio Ahora →
+      </button>
+      <p class="rate-sub-text">Sin comisiones ocultas · Tipo de cambio garantizado</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-value">+50<span>K</span></div>
+      <div class="stat-label">Clientes activos en el Perú</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">S/. 2<span>B+</span></div>
+      <div class="stat-label">Procesado en transacciones</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">99<span>.8%</span></div>
+      <div class="stat-label">Disponibilidad de plataforma</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">4.9<span>/5</span></div>
+      <div class="stat-label">Calificación promedio de clientes</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-section" id="como-funciona">
+  <div class="section-inner">
+    <div class="section-label">Proceso simple</div>
+    <h2 class="section-title">Cambia en tres pasos,<br>sin complicaciones</h2>
+    <p class="section-subtitle">Diseñamos cada paso del proceso para que tu cambio sea claro, seguro y sin fricciones. De principio a fin en minutos.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 7H6a2 2 0 00-2 2v9a2 2 0 002 2h9a2 2 0 002-2v-3M13 3h8m0 0v8m0-8L11 13"/></svg>
+        </div>
+        <h3>Selecciona el monto</h3>
+        <p>Ingresa cuántos dólares deseas comprar o vender. Nuestro calculador te muestra al instante el monto exacto que recibirás, con el tipo de cambio vigente sin costos adicionales.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Confirma tu operación</h3>
+        <p>Revisa el resumen de tu transacción y confirma. Recibirás un número de operación único y todos los detalles por correo electrónico. Tu tasa queda bloqueada en ese instante.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        </div>
+        <h3>Recibe tus fondos</h3>
+        <p>Transfiere el monto a nuestra cuenta bancaria verificada. Una vez confirmado el depósito, acreditamos los fondos en tu cuenta en menos de 2 horas hábiles, garantizado.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="#" class="btn-primary" style="background:var(--navy);color:var(--gold);">
+        Crear cuenta gratis en segundos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BENEFITS ═══ -->
+<section class="benefits-section" id="beneficios">
+  <div class="section-inner">
+    <div class="section-label">Por qué elegirnos</div>
+    <h2 class="section-title">Todo lo que necesitas<br>en un solo lugar</h2>
+    <p class="section-subtitle">No somos un banco. Somos mejores: más rápidos, más transparentes y con el tipo de cambio más competitivo del mercado peruano.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <h3>Las Mejores Tasas del Mercado</h3>
+        <p>Monitoreamos constantemente el mercado cambiario para ofrecerte siempre el diferencial más competitivo entre el tipo compra y venta. Sin márgenes inflados.</p>
+        <div class="benefit-badge">Hasta 1.2% mejor que bancos</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3>Transacciones Rápidas y Seguras</h3>
+        <p>Procesamos tu operación en el mismo día. Con certificación de seguridad bancaria y protocolos de verificación de dos factores en cada transacción.</p>
+        <div class="benefit-badge">Acreditación en &lt; 2 horas</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+        </div>
+        <h3>Soporte Humano Dedicado</h3>
+        <p>Nuestro equipo de asesores financieros peruanos está disponible vía chat, WhatsApp y teléfono para acompañarte en cada paso de tu operación.</p>
+        <div class="benefit-badge">Respuesta en &lt; 5 minutos</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Plataforma 24/7</h3>
+        <p>Accede a Aidanova FS desde cualquier dispositivo, a cualquier hora. Realiza operaciones o consulta el tipo de cambio en tiempo real, los 365 días del año.</p>
+        <div class="benefit-badge">Disponible siempre</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Regulado y Confiable</h3>
+        <p>Operamos bajo la supervisión de la Superintendencia de Banca, Seguros y AFP (SBS) del Perú y cumplimos con todas las normativas de prevención de lavado de activos (PLAFT).</p>
+        <div class="benefit-badge">Supervisado por la SBS</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3>Historial y Reportes</h3>
+        <p>Accede al historial completo de todas tus operaciones con comprobantes digitales. Descarga reportes para tu declaración de impuestos o control financiero personal.</p>
+        <div class="benefit-badge">Comprobantes automáticos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECURITY ═══ -->
+<section class="security-section" id="seguridad">
+  <div class="section-inner">
+    <div class="security-inner">
+      <div>
+        <div class="section-label">Tu dinero protegido</div>
+        <h2 class="section-title">Seguridad financiera de nivel bancario</h2>
+        <p class="section-subtitle" style="margin-bottom:2rem;">Implementamos los más altos estándares de seguridad para proteger tus datos y fondos en cada operación.</p>
+        <ul class="security-points">
+          <li>
+            <div class="sec-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sec-point-text">
+              <strong>Cifrado SSL de 256 bits</strong>
+              Toda la información transmitida en nuestra plataforma está protegida con el mismo nivel de cifrado que utilizan los principales bancos del mundo.
+            </div>
+          </li>
+          <li>
+            <div class="sec-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sec-point-text">
+              <strong>Autenticación de Dos Factores (2FA)</strong>
+              Cada inicio de sesión y operación requiere verificación en dos pasos para prevenir accesos no autorizados a tu cuenta.
+            </div>
+          </li>
+          <li>
+            <div class="sec-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sec-point-text">
+              <strong>Verificación KYC / AML</strong>
+              Cumplimos estrictamente con los procesos de Conocimiento del Cliente (KYC) y normativas Anti-Lavado de Activos (AML) exigidos por la SBS del Perú.
+            </div>
+          </li>
+          <li>
+            <div class="sec-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sec-point-text">
+              <strong>Protección de Datos Personales</strong>
+              Tus datos están protegidos bajo la Ley N.° 29733 de Protección de Datos Personales del Perú. Nunca compartimos tu información con terceros.
+            </div>
+          </li>
+          <li>
+            <div class="sec-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="sec-point-text">
+              <strong>Monitoreo Antifraude 24/7</strong>
+              Nuestros sistemas detectan y bloquean automáticamente actividades sospechosas antes de que afecten tu cuenta o fondos.
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="security-visual">
+        <div class="security-shield">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Certificaciones y Regulación</h3>
+        <div class="security-badges">
+          <div class="security-badge-item">
+            <div class="badge-label">SBS Perú</div>
+            <div class="badge-sub">Supervisado y autorizado</div>
+          </div>
+          <div class="security-badge-item">
+            <div class="badge-label">SSL 256-bit</div>
+            <div class="badge-sub">Certificado activo</div>
+          </div>
+          <div class="security-badge-item">
+            <div class="badge-label">KYC / AML</div>
+            <div class="badge-sub">Cumplimiento total</div>
+          </div>
+          <div class="security-badge-item">
+            <div class="badge-label">Ley 29733</div>
+            <div class="badge-sub">Datos protegidos</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:10px;text-align:left;">
+          <p style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Aidanova FS opera bajo la normativa del sistema financiero peruano. Las operaciones de compraventa de divisas están reguladas y supervisadas por organismos competentes del Estado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials-section" id="testimonios">
+  <div class="section-inner">
+    <div class="section-label">Lo que dicen nuestros clientes</div>
+    <h2 class="section-title">Miles de peruanos ya<br>confían en Aidanova FS</h2>
+    <p class="section-subtitle">Opiniones reales de clientes que realizan sus cambios de divisas con nosotros regularmente.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Increíble el tipo de cambio que me ofrecen. Lo comparé con tres bancos y Aidanova FS siempre sale ganando. Además el proceso es muy rápido, en menos de hora y media ya tenía los soles en mi cuenta."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CP</div>
+          <div>
+            <div class="author-name">Carlos Paredes</div>
+            <div class="author-detail">Empresario · Lima, Perú</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Al principio tenía dudas sobre hacer transacciones en línea, pero el proceso fue completamente transparente. El soporte respondió mis preguntas en minutos. Ahora realizo todos mis cambios aquí."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">María Rodríguez</div>
+            <div class="author-detail">Contadora · Arequipa, Perú</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Como freelancer que cobra en dólares, necesito cambiar divisas frecuentemente. Aidanova FS me ahorra tiempo y dinero en cada operación. La plataforma es intuitiva y el tipo de cambio es el mejor."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JL</div>
+          <div>
+            <div class="author-name">Jorge Llerena</div>
+            <div class="author-detail">Freelancer Digital · Trujillo, Perú</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-aggregate">
+      <div class="agg-score">
+        <div class="agg-num">4<span>.9</span></div>
+        <div class="stars" style="justify-content:center;margin-top:4px;">★★★★★</div>
+        <div class="agg-label">Calificación promedio</div>
+      </div>
+      <div class="agg-divider"></div>
+      <div class="agg-detail">
+        <strong>+12,400 reseñas</strong>
+        verificadas en Google y Trustpilot
+      </div>
+      <div class="agg-divider"></div>
+      <div class="agg-detail">
+        <strong>97%</strong>
+        de clientes recomendarían Aidanova FS
+      </div>
+      <div class="agg-divider"></div>
+      <div class="agg-detail">
+        <strong>+50,000</strong>
+        usuarios activos en todo el Perú
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-label">Preguntas frecuentes</div>
+    <h2 class="section-title">Resolvemos tus dudas<br>antes de empezar</h2>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Cuánto tiempo tarda en acreditarse mi cambio?
+          <div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        </button>
+        <div class="faq-answer">
+          <p>El proceso es muy rápido. Una vez que confirmamos la recepción de tu depósito o transferencia, acreditamos los fondos en tu cuenta bancaria en un plazo máximo de 2 horas hábiles. En la mayoría de los casos, la acreditación ocurre en menos de 60 minutos. Recibirás una notificación por correo electrónico y SMS en cada etapa del proceso.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Es seguro realizar mi cambio de divisas en línea con Aidanova FS?
+          <div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutamente. Aidanova FS opera bajo la supervisión de la Superintendencia de Banca, Seguros y AFP (SBS) del Perú y cumple con todas las normativas de prevención de lavado de activos (PLAFT). Utilizamos cifrado SSL de 256 bits, autenticación de dos factores y sistemas de monitoreo antifraude activos las 24 horas. Tus datos personales están protegidos por la Ley N.° 29733.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Existen comisiones o costos ocultos en las transacciones?
+          <div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        </button>
+        <div class="faq-answer">
+          <p>No. En Aidanova FS apostamos por la transparencia total. El único costo de tu operación está reflejado en el diferencial entre el tipo de compra y venta que ves en pantalla. No cobramos comisiones de servicio, cargos por transferencia ni costos de mantenimiento. Lo que ves es exactamente lo que recibes. Sin letras pequeñas.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Qué documentos necesito para registrarme?
+          <div class="faq-toggle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        </button>
+        <div class="faq-answer">
+          <p>El proceso de registro es sencillo y totalmente digital. Solo necesitas tu DNI vigente, una selfie para verificación de identidad y una cuenta bancaria peruana a tu nombre. El proceso de verificación KYC suele completarse en menos de 10 minutos. Una vez verificado, podrás operar de inmediato sin límites para montos estándar.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <a href="#contacto" class="btn-secondary" style="color:var(--navy);border-color:var(--border);">
+          Ver todas las preguntas frecuentes
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA STRIP ═══ -->
+<section class="cta-strip" id="contacto">
+  <div class="cta-strip-inner">
+    <div class="hero-badge" style="margin-bottom:1.5rem;display:inline-flex;">Sin costo de registro · Operación inmediata</div>
+    <h2>¿Listo para cambiar<br><em>al mejor tipo de cambio?</em></h2>
+    <p>Únete a más de 50,000 peruanos que ya confían en Aidanova FS para sus operaciones de divisas. Regístrate en segundos y realiza tu primer cambio hoy.</p>
+    <div class="cta-group">
+      <a href="#" class="btn-primary">
+        Registrarse Gratis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href="https://wa.me/51000000000" class="btn-secondary">
+        Contactar por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="nav-logo" style="text-decoration:none;">
+          <div class="nav-logo-icon">A</div>
+          <span class="nav-logo-text" style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;">Aidanova <span style="color:#C9A84C;">FS</span></span>
+        </a>
+        <p class="footer-brand-desc">La plataforma de cambio de divisas más transparente, rápida y competitiva del Perú. Operamos bajo supervisión de la SBS.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">ig</a>
+          <a href="#" class="social-btn" title="LinkedIn">in</a>
+          <a href="#" class="social-btn" title="Twitter/X">x</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Compra de Dólares</a></li>
+          <li><a href="#">Venta de Dólares</a></li>
+          <li><a href="#">Calculadora de Cambio</a></li>
+          <li><a href="#">Tipo de Cambio en Vivo</a></li>
+          <li><a href="#">Alertas de Tipo de Cambio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre Nosotros</a></li>
+          <li><a href="#">Blog Financiero</a></li>
+          <li><a href="#">Preguntas Frecuentes</a></li>
+          <li><a href="#">Trabaja con Nosotros</a></li>
+          <li><a href="#">Prensa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal y Soporte</h4>
+        <ul>
+          <li><a href="#">Términos y Condiciones</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Política AML/KYC</a></li>
+          <li><a href="#">Libro de Reclamaciones</a></li>
+          <li><a href="#">Contáctanos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Aidanova FS S.A.C. · RUC: 20XXXXXXXXX · Lima, Perú</span>
+      <span>Supervisado por la Superintendencia de Banca, Seguros y AFP (SBS)</span>
+    </div>
+    <p class="footer-legal">
+      Aidanova FS S.A.C. es una empresa de servicios de cambio de moneda extranjera inscrita y autorizada para operar en el Perú. Las operaciones de compraventa de divisas están sujetas a las normativas vigentes del Banco Central de Reserva del Perú (BCRP) y la Superintendencia de Banca, Seguros y AFP (SBS). El tipo de cambio mostrado es referencial y puede variar. Las transacciones están sujetas a disponibilidad de liquidez. Todas las operaciones están sujetas a las políticas de Prevención de Lavado de Activos y Financiamiento del Terrorismo (PLAFT). La información contenida en este sitio no constituye asesoría financiera.
+    </p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>
